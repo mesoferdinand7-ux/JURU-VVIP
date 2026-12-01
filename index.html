@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JURU-ESTAVAO | Sports Predictions - Predict • Win • Prosper</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <div class="logo">👑 JURU-<span>ESTAVAO</span><small>SPORTS PREDICTIONS</small></div>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#predictions">Predictions</a>
+    <a href="#results">Results</a>
+    <a href="#vip">VIP</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-btns">
+    <span id="userLabel" class="hidden"></span>
+    <button class="btn btn-purple" onclick="openModal('loginModal')">Login</button>
+    <button class="btn btn-gold" onclick="openModal('registerModal')">Register</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div id="mobileMenu">
+  <a href="#home">🏠 Home</a>
+  <a href="#predictions">⚽ Predictions</a>
+  <a href="#results">🏆 Results</a>
+  <a href="#vip">👑 VIP</a>
+  <a href="#about">ℹ️ About</a>
+  <a href="#contact">✉️ Contact</a>
+  <a href="#" onclick="openModal('adminModal');return false">🛠️ Admin</a>
+</div>
+
+<div class="wrap" id="home">
+  <div class="hero">
+    <div class="crown">👑</div>
+    <h1>JURU-ESTAVAO<br><em>SPORTS PREDICTIONS</em></h1>
+    <p>WIN BIGGER • BET SMARTER • STAY AHEAD</p>
+    <div><span class="badge">Premium Football & Sports Predictions with High Accuracy!</span></div>
+    <div class="players"><div class="player">⚽</div><div class="player">🏆</div><div class="player">👑</div><div class="player">⭐</div></div>
+    <button class="btn btn-purple" onclick="scrollToId('predictions')">GET STARTED →</button>
+    <button class="btn btn-gold" onclick="scrollToId('vip')">👑 Go VIP</button>
+    <button class="btn btn-whatsapp" onclick="openModal('vipModal')">👑 Join VIP WhatsApp Group</button>
+  </div>
+
+  <section>
+    <div class="grid2">
+      <div class="card">
+        <h2><span class="live">● LIVE</span> Today's Top Matches</h2>
+        <div id="todayMatches"></div>
+        <p class="small">Tips update instantly. VIP members see full analysis.</p>
+      </div>
+      <div>
+        <div class="card vip" id="vip">
+          <h2>👑 JOIN OUR<br>VIP CLUB</h2>
+          <ul><li>✅ Premium Predictions</li><li>✅ Higher Accuracy</li><li>✅ Exclusive Tips</li><li>✅ Early Access</li><li>✅ Private VIP WhatsApp Group</li></ul>
+          <button class="btn btn-gold" onclick="openModal('vipModal')">👑 Go VIP Now →</button>
+          <p class="small">Payment: EcoCash <b>+263 77 189 5671</b> • WhatsApp same number</p>
+          <button class="btn btn-whatsapp" onclick="openModal('vipModal')">👑 Join VIP WhatsApp Group</button>
+        </div>
+        <div class="card">
+          <h2>📊 Our Stats</h2>
+          <div class="stats-grid">
+            <div class="stat"><b id="statAcc">87%</b>Accuracy Rate</div>
+            <div class="stat"><b>250K+</b>Happy Users</div>
+            <div class="stat"><b>1M+</b>Winning Tips</div>
+            <div class="stat"><b>24/7</b>Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="predictions">
+    <div class="card">
+      <h2>⚽ Predictions Centre</h2>
+      <div class="filters">
+        <button class="active" onclick="filterPred('all',this)">All</button>
+        <button onclick="filterPred('1X2',this)">1X2</button>
+        <button onclick="filterPred('GG',this)">GG / NG</button>
+        <button onclick="filterPred('Over',this)">Over / Under</button>
+        <button onclick="filterPred('VIP',this)">👑 VIP Only</button>
+      </div>
+      <div id="predList"></div>
+      <div class="search-row">
+        <input id="searchMatch" placeholder="Search team... e.g. Chelsea" oninput="renderPreds()">
+        <button class="btn btn-purple" onclick="renderPreds()">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="card">
+      <h2>🏆 Results & Statistics</h2>
+      <p class="small">Previous predictions, wins, losses, pending results.</p>
+      <table><thead><tr><th>Match</th><th>Tip</th><th>Odds</th><th>Result</th></tr></thead><tbody id="resultsBody"></tbody></table>
+      <p class="mt">Win Rate This Week: <b class="green" id="weekRate">—</b></p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="card"><h2>ℹ️ About JURU-ESTAVAO</h2><p class="body-text">JURU-ESTAVAO is a premium sports predictions platform. We analyse form, head-to-head, goals, injuries and motivation to give you smarter tips. <b>Predict • Win • Prosper.</b><br><br>⚠️ 18+ Only. Betting involves risk. Never stake more than you can afford to lose. Play responsibly.</p></div>
+  </section>
+
+  <section id="contact">
+    <div class="card"><h2>✉️ Contact & Support</h2>
+    <p class="body-text">📱 WhatsApp Private: <b>+263 77 189 5671</b><br>👑 VIP WhatsApp Group: Join after payment in VIP Section<br>💰 EcoCash VIP Payment: <b>+263 77 189 5671</b><br>📧 Email: support@juru-estavao.com<br>💬 Telegram / TikTok / X: @juruestavao<br>🕐 24/7 Support</p>
+    <button class="btn btn-whatsapp" onclick="openModal('vipModal')">👑 Join VIP WhatsApp Group</button>
+    <button class="btn btn-outline" onclick="openWhatsApp('Hi JURU-ESTAVAO! I need help.')">💬 Chat Privately</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>🛠️ Admin Control Panel <span class="tiny">(Owner Only)</span></h2>
+      <div class="admin-grid">
+        <div class="admin-card"><b>128</b>Members</div>
+        <div class="admin-card"><b>342</b>Tips Published</div>
+        <div class="admin-card"><b>47</b>VIP Members</div>
+        <div class="admin-card"><b>87%</b>Win Rate</div>
+      </div>
+      <div class="admin-btns">
+        <button class="btn btn-purple" onclick="adminAddTip()">+ Publish Prediction</button>
+        <button class="btn btn-gold" onclick="adminAddResult()">+ Upload Result</button>
+        <button class="btn btn-outline" onclick="alert('Members: Approve / Suspend / Reactivate — Connect backend for real accounts.')">Manage Members</button>
+        <button class="btn btn-outline" onclick="alert('VIP Subscriptions + Payment Instructions managed here.')">Manage VIP</button>
+      </div>
+      <p class="small">VIP Payments: EcoCash +263 77 189 5671 — Ask members to send screenshot on WhatsApp same number.</p>
+    </div>
+  </section>
+</div>
+
+<footer>© 2026 JURU-ESTAVAO • Predict • Win • Prosper • 18+ | Gamble Responsibly<br>WhatsApp / EcoCash: +263 77 189 5671 • Home • Predictions • Results • VIP • About • Contact</footer>
+<div class="ticker"><span>🔥 JURU-ESTAVAO is the best choice! • VIP: EcoCash +263 77 189 5671 • Join VIP WhatsApp Group after payment! • Predict • Win • Prosper 👑</span></div>
+
+<!-- MODALS -->
+<div class="modal" id="loginModal"><div class="modal-box"><button class="close" onclick="closeModal('loginModal')">×</button><h2>Welcome Back 👑</h2><label>Email</label><input id="loginEmail" placeholder="you@email.com"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"><button class="btn btn-purple full" onclick="doLogin()">Login</button><p class="center small">No account? <a href="#" onclick="closeModal('loginModal');openModal('registerModal');return false" class="gold-link">Register</a></p></div></div>
+
+<div class="modal" id="registerModal"><div class="modal-box"><button class="close" onclick="closeModal('registerModal')">×</button><h2>Create Account 👑</h2><label>Full Name</label><input id="regName" placeholder="Your Full Name"><label>Email / Phone</label><input id="regEmail" placeholder="you@email.com"><label>Password</label><input type="password" id="regPass" placeholder="Create password"><button class="btn btn-gold full" onclick="doRegister()">Register Free</button><p class="small">By registering you confirm you are 18+.</p></div></div>
+
+<div class="modal" id="vipModal"><div class="modal-box"><button class="close" onclick="closeModal('vipModal')">×</button><h2>👑 VIP Membership</h2>
+<p class="body-text">• Weekly VIP: $5<br>• Monthly VIP: $15<br>• Season VIP: $50<br><br><b>How to join VIP WhatsApp Group:</b><br>1. EcoCash to <b style="color:var(--gold);font-size:16px">+263 77 189 5671</b><br>2. Send screenshot on WhatsApp<br>3. Click "I Have Paid" below to reveal VIP Group link</p>
+<button class="btn btn-whatsapp full" onclick="revealVipGroup()">💬 I Have Paid - Reveal VIP Group Link</button>
+<div id="vipGroupBox" class="hidden" style="margin-top:12px;background:#000;border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center">
+<p style="font-size:13px">✅ Payment noted! Join VIP Group:</p>
+<button class="btn btn-gold full" onclick="openWhatsAppGroup()">👑 Join VIP WhatsApp Group</button>
+<button class="btn btn-outline full" style="margin-top:8px" onclick="openWhatsApp('Hi JURU-ESTAVAO! I want to join VIP. I have paid via EcoCash.')">💬 Send Screenshot on WhatsApp</button>
+</div>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box"><button class="close" onclick="closeModal('adminModal')">×</button><h2>🛠️ Admin Login</h2><input placeholder="Admin username"><input type="password" placeholder="Admin password"><button class="btn btn-purple full" onclick="alert('Admin demo — connect backend for real admin auth.')">Enter Admin Panel</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
